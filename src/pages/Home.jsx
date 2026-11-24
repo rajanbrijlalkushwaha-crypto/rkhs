@@ -1,8 +1,15 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Target, Wrench, FileText } from 'lucide-react'
+import { ArrowRight, CheckCircle2, ShieldCheck, Target, Wrench, FileText } from 'lucide-react'
+import ProjectTable from '../components/ProjectTable'
 import HeroSlider from '../components/HeroSlider'
 import { Reveal, Counter, SectionTitle, CtaBand } from '../components/ui'
-import { stats, services, process, projects, clients, values, gallery, equipment } from '../data/site'
+import { stats, services, process, projectsByYear, clients, values, equipment, homePhotos } from '../data/site'
+import { photos } from '../data/photos'
+import pigLoading from '../assets/gallery/09-pig-loading-wide.jpg'
+import flangeTorque from '../assets/gallery/07-flange-torque-wide.jpg'
+import pumpUnit from '../assets/gallery/15-pump-unit-2-wide.jpg'
+
+const featured = homePhotos.map((n) => photos.find((p) => p.name === n)).filter(Boolean)
 
 const valueIcons = [ShieldCheck, Target, Wrench, FileText]
 
@@ -15,8 +22,8 @@ export default function Home() {
       <section className="section about-split">
         <div className="container split">
           <Reveal className="img-stack">
-            <img className="img-main" src="/images/pipeline-row-canada.jpg" alt="Pipeline construction right-of-way" />
-            <img className="img-float" src="/images/field-welding.jpg" alt="Pipeline field welding" />
+            <img className="img-main" src={pigLoading} alt="Crew loading a pig into the line" />
+            <img className="img-float" src={flangeTorque} alt="Tightening a blind flange" />
             <div className="exp-badge">
               <strong>36"</strong>
               <span>Largest line<br />tested</span>
@@ -98,7 +105,6 @@ export default function Home() {
 
       {/* Process */}
       <section className="section process-section">
-        <div className="process-bg" style={{ backgroundImage: 'url(/images/pipes-row.jpg)' }} />
         <div className="container">
           <SectionTitle
             light
@@ -145,8 +151,8 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <Reveal className="img-tall">
-            <img src="/images/welder.jpg" alt="Welder working on pipe joint" />
+          <Reveal className="img-tall img-landscape">
+            <img src={pumpUnit} alt="Diesel-driven pump unit" />
             <div className="img-tag">
               <span>41</span> skilled field staff
             </div>
@@ -155,32 +161,17 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section className="section bg-dark">
+      <section className="section bg-soft">
         <div className="container">
           <div className="title-row">
-            <SectionTitle light kicker="Track Record" title="Recent pipeline projects" />
+            <SectionTitle kicker="Track Record" title="Recent pipeline projects" />
             <Reveal>
-              <Link to="/projects" className="link-arrow light">
+              <Link to="/projects" className="link-arrow">
                 All Projects <ArrowRight size={18} />
               </Link>
             </Reveal>
           </div>
-          <div className="project-grid">
-            {projects.slice(0, 4).map((p, k) => (
-              <Reveal key={k} delay={k * 100} className="project-card">
-                <div className="project-top">
-                  <span className="pill">{p.owner}</span>
-                  <span className={`status ${p.status === 'Ongoing' ? 'on' : ''}`}>{p.status}</span>
-                </div>
-                <div className="project-size">{p.size}</div>
-                <h3>{p.title}</h3>
-                <div className="project-meta">
-                  <span><MapPin size={14} /> {p.location}</span>
-                  <span>{p.year}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ProjectTable items={projectsByYear.slice(0, 5)} />
         </div>
       </section>
 
@@ -220,15 +211,24 @@ export default function Home() {
       {/* Gallery */}
       <section className="section bg-soft">
         <div className="container">
-          <SectionTitle center kicker="On Site" title="Life on the right-of-way" />
-          <div className="gallery">
-            {gallery.map((g, k) => (
-              <Reveal key={k} delay={(k % 4) * 80} className={`gallery-item g${k}`}>
-                <img src={g.src} alt={g.caption} loading="lazy" />
-                <span>{g.caption}</span>
+          <div className="title-row">
+            <SectionTitle kicker="On Site" title="Our hydrotesting team at work" />
+            <Reveal>
+              <Link to="/gallery" className="link-arrow">
+                View Gallery <ArrowRight size={18} />
+              </Link>
+            </Reveal>
+          </div>
+          <div className="photo-wrap"><div className="photo-grid">
+            {featured.map((p, k) => (
+              <Reveal key={p.name} delay={(k % 4) * 80} className={p.wide ? 'wide' : ''}>
+                <Link to="/gallery" className="photo-item">
+                  <img src={p.src} alt={p.caption || 'RK Hydrotesting site photo'} loading="lazy" />
+                  {p.caption && <span>{p.caption}</span>}
+                </Link>
               </Reveal>
             ))}
-          </div>
+          </div></div>
         </div>
       </section>
 

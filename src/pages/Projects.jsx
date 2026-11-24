@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { MapPin, Calendar, Building2 } from 'lucide-react'
-import { PageHero, Reveal, SectionTitle, CtaBand } from '../components/ui'
-import { projects } from '../data/site'
+import banner from '../assets/gallery/09-pig-loading-wide.jpg'
+import { PageHero, SectionTitle, CtaBand } from '../components/ui'
+import ProjectTable from '../components/ProjectTable'
+import { projectsByYear as projects } from '../data/site'
 
 const filters = ['All', 'Completed', 'Ongoing']
 
@@ -11,7 +12,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHero title="Our Projects" crumb="Projects" image="/images/pipes-row.jpg" />
+      <PageHero title="Our Projects" crumb="Projects" image={banner} focus="70% 62%" />
 
       <section className="section">
         <div className="container">
@@ -31,25 +32,7 @@ export default function Projects() {
             ))}
           </div>
 
-          <div className="project-list">
-            {list.map((p, k) => (
-              <Reveal key={p.title + p.size} delay={(k % 3) * 80} className="project-row">
-                <div className="project-row-size">
-                  <strong>{p.size}</strong>
-                  <span className={`status ${p.status === 'Ongoing' ? 'on' : ''}`}>{p.status}</span>
-                </div>
-                <div className="project-row-body">
-                  <span className="pill dark">{p.owner}</span>
-                  <h3>{p.title}</h3>
-                  <div className="project-meta">
-                    <span><Building2 size={14} /> {p.client}</span>
-                    <span><MapPin size={14} /> {p.location}</span>
-                    <span><Calendar size={14} /> {p.year}</span>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <ProjectTable items={list} />
         </div>
       </section>
 

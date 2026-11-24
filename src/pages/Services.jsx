@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
+import banner from '../assets/gallery/07-flange-torque-wide.jpg'
 import { PageHero, Reveal, SectionTitle, CtaBand } from '../components/ui'
 import { services, process } from '../data/site'
 
@@ -14,7 +15,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHero title="Our Services" crumb="Services" image="/images/pipeline-row-canada.jpg" />
+      <PageHero title="Our Services" crumb="Services" image={banner} focus="50% 35%" />
 
       <section className="section">
         <div className="container">
@@ -50,10 +51,9 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section process-section">
-        <div className="process-bg" style={{ backgroundImage: 'url(/images/refinery.jpg)' }} />
+      <section className="section process-section on-tint">
         <div className="container">
-          <SectionTitle light center kicker="Method" title="Our hydrotest sequence" />
+          <SectionTitle center kicker="Method" title="Our hydrotest sequence" />
           <div className="process-grid">
             {process.map((p, k) => (
               <Reveal key={p.step} delay={k * 90} className="process-card">

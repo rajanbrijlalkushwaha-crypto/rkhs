@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react'
+import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react'
+import banner from '../assets/gallery/17-site-briefing-wide.jpg'
+import teamPhoto from '../assets/gallery/08-pig-assembly.jpg'
 import { PageHero, Reveal, SectionTitle } from '../components/ui'
 import { company, services } from '../data/site'
 
@@ -25,15 +27,14 @@ export default function Contact() {
   }
 
   const cards = [
-    { icon: Phone, title: 'Call Us', lines: [company.phone, company.phoneAlt], href: `tel:${company.phone.replace(/\s/g, '')}` },
+    { icon: Phone, title: 'Call Us', lines: [company.phone], href: `tel:${company.phone.replace(/\s/g, '')}` },
     { icon: Mail, title: 'Email', lines: [company.email], href: `mailto:${company.email}` },
     { icon: MapPin, title: 'Location', lines: [company.address, 'Pan-India mobilisation'] },
-    { icon: Clock, title: 'Working Hours', lines: [company.hours, 'Site support 24×7'] },
   ]
 
   return (
     <>
-      <PageHero title="Contact Us" crumb="Contact" image="/images/plant-pipes.jpg" />
+      <PageHero title="Contact Us" crumb="Contact" image={banner} focus="50% 30%" />
 
       <section className="section">
         <div className="container">
@@ -51,7 +52,7 @@ export default function Contact() {
 
           <div className="contact-split">
             <Reveal className="contact-img" >
-              <img src="/images/site-crew.jpg" alt="Site team" />
+              <img src={teamPhoto} alt="Crew assembling a pig at site" />
               <div className="contact-img-text">
                 <h3>Tell us about your line</h3>
                 <p>Diameter, length, test pressure and location — we'll reply with a plan and quote within 24 hours.</p>

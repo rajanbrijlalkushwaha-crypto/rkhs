@@ -1,44 +1,119 @@
 // All company details live here. Edit this file to update the website text.
 
+import blindFlange from '../assets/gallery/01-blind-flange.jpg'
+import gaugePlate from '../assets/gallery/02-gauge-plate-pig.jpg'
+import pigHandling from '../assets/gallery/03-pig-handling.jpg'
+import pigInsertion from '../assets/gallery/04-pig-insertion.jpg'
+import hoseSetup from '../assets/gallery/05-hose-setup.jpg'
+import flangeBolting from '../assets/gallery/06-flange-bolting-wide.jpg'
+import flangeTorque from '../assets/gallery/07-flange-torque-wide.jpg'
+import pigLoading from '../assets/gallery/09-pig-loading-wide.jpg'
+import cleaningPig from '../assets/gallery/10-cleaning-pig.jpg'
+import pumpUnit from '../assets/gallery/11-pump-unit-wide.jpg'
+import valveBolting from '../assets/gallery/12-valve-bolting.jpg'
+import crewCompressor from '../assets/gallery/13-crew-compressor-wide.jpg'
+import lineEnds from '../assets/gallery/16-line-ends-trench.jpg'
+
 export const company = {
   name: 'RK Hydrotesting Service',
   short: 'RK Hydrotesting',
   tagline: 'Pipeline Testing  |  Hydrotesting  |  Commissioning',
-  phone: '+91 98765 43210',
-  phoneAlt: '+91 99345 35174',
+  phone: '+91 99345 35174',
   email: 'rkhydrotesting@gmail.com',
   address: 'India',
-  hours: 'Mon – Sat, 9:00 AM – 7:00 PM',
-  whatsapp: '919876543210',
+  // WhatsApp number: country code + number, digits only.
+  whatsapp: '919934535174',
+  whatsappMessage: 'Hello RK Hydrotesting Service, I have an enquiry about hydrotesting.',
 }
 
+// Home page slider. "focus" / "focusMobile" set which part of the photo stays visible when it is cropped.
 export const heroSlides = [
   {
-    image: '/images/pipeline-string.jpg',
-    kicker: 'Cross-Country Pipeline Hydrotesting',
-    title: 'Every weld proven.',
-    accent: 'Every kilometre certified.',
-    text: 'Cleaning, gauging, hydrotesting, dewatering and swabbing for oil & gas pipelines — done safely, to code, with complete documentation.',
+    image: blindFlange,
+    focus: '50% 65%',
+    focusMobile: '50% 92%',
+    kicker: 'Hydrotesting Service',
+    title: 'Tested under pressure.',
+    accent: 'Proven before service.',
+    text: 'Hydrostatic strength and leak testing, with a certified gauge and relief valve on every test.',
   },
   {
-    image: '/images/field-welding.jpg',
-    kicker: 'Pre & Post Hydrotest Support',
-    title: 'Pressure you can',
-    accent: 'trust on site.',
-    text: 'Certified gauges, relief valves and dead-weight testers on every test head — so your line is never over-pressurised.',
+    image: flangeTorque,
+    focus: '62% 40%',
+    focusMobile: '50% 45%',
+    kicker: 'Test Preparation',
+    title: 'Blinds bolted up.',
+    accent: 'Ready for pressure.',
+    text: 'End closures are tightened with hydraulic wrenches before the line is filled and tested.',
   },
   {
-    image: '/images/pipes-row.jpg',
-    kicker: '6" to 36" Pipelines',
-    title: 'Built for GAIL, BPCL',
-    accent: 'and IOCL standards.',
-    text: 'A field-proven crew and our own pumps, compressors and DG sets — mobilised fast, anywhere in India.',
+    image: pumpUnit,
+    focus: '50% 45%',
+    focusMobile: '50% 45%',
+    kicker: 'Pressurisation',
+    title: 'The power to reach',
+    accent: 'test pressure.',
+    text: 'Diesel-driven pump units bring the filled line up to test pressure.',
+  },
+  {
+    image: gaugePlate,
+    focus: '50% 25%',
+    focusMobile: '50% 32%',
+    kicker: 'Pipeline Gauging',
+    title: 'The bore checked',
+    accent: 'before the test.',
+    text: 'Gauge plates are fitted to the pig and run through the line to confirm the internal bore.',
+  },
+  {
+    image: pigHandling,
+    focus: '50% 18%',
+    focusMobile: '50% 35%',
+    kicker: 'Pipeline Cleaning',
+    title: 'Pig runs that',
+    accent: 'clear the line.',
+    text: 'Cleaning pig runs remove debris and prepare the line for filling and hydrotesting.',
+  },
+  {
+    image: pigLoading,
+    focus: '68% 62%',
+    focusMobile: '62% 60%',
+    kicker: 'Pig Launching',
+    title: 'Pig loaded.',
+    accent: 'Line ready to run.',
+    text: 'Pigs are loaded at the line end and run through for cleaning, gauging and swabbing.',
+  },
+  {
+    image: pigInsertion,
+    focus: '100% 60%',
+    focusMobile: '78% 75%',
+    kicker: 'Field Crew',
+    title: 'A trained crew',
+    accent: 'at the line end.',
+    text: 'Our field team handles cleaning, gauging, hydrotesting and swabbing on site.',
+  },
+  {
+    image: hoseSetup,
+    focus: '50% 60%',
+    focusMobile: '50% 88%',
+    kicker: 'Filling & Dewatering',
+    title: 'Pumps and compressors',
+    accent: 'ready on site.',
+    text: 'Filling pumps, pressurisation pumps and compressors brought to the test section.',
+  },
+  {
+    image: flangeBolting,
+    focus: '62% 60%',
+    focusMobile: '75% 60%',
+    kicker: 'Test Set-up',
+    title: 'Every flange tight.',
+    accent: 'Every joint checked.',
+    text: 'Flanged joints are tightened and checked before the line is put under pressure.',
   },
 ]
 
 export const stats = [
-  { value: 195, suffix: '+', label: 'Km of pipeline tested' },
-  { value: 12, suffix: '+', label: 'Projects delivered' },
+  { value: 168, suffix: '+', label: 'Km in completed projects' },
+  { value: 9, suffix: '', label: 'Projects completed' },
   { value: 36, suffix: '"', label: 'Largest diameter tested' },
   { value: 450, suffix: ' bar', label: 'Max test pressure capacity' },
 ]
@@ -47,28 +122,28 @@ export const services = [
   {
     id: 'hydrotesting',
     title: 'Mainline Hydrotesting',
-    image: '/images/pipeline-row-canada.jpg',
+    image: flangeTorque,
     short: 'Hydrostatic strength and leak testing of cross-country oil, gas and RLNG pipelines.',
     points: ['Test section planning & pressure profile', 'Hold-period monitoring with chart recorders', 'Dead-weight tester verification', 'Test packs as per client spec'],
   },
   {
     id: 'cleaning',
     title: 'Pipeline Cleaning & Gauging',
-    image: '/images/pipes-row.jpg',
+    image: cleaningPig,
     short: 'Pig runs with cleaning and gauging plates to prove bore and remove construction debris.',
     points: ['Foam, brush & bi-di pig runs', 'Aluminium gauge-plate inspection', 'Launcher / receiver set-up', 'Run reports with photographs'],
   },
   {
     id: 'dewatering',
     title: 'Dewatering & Swabbing',
-    image: '/images/pipeline-string.jpg',
+    image: crewCompressor,
     short: 'Removal of test water and drying of the line after a successful hydrotest.',
     points: ['High-volume compressor-driven pig trains', 'Swab runs until dry-out criteria met', 'Controlled water discharge', 'Ready for nitrogen purging & commissioning'],
   },
   {
     id: 'crossings',
     title: 'HDD & Crossing Pre-tests',
-    image: '/images/pipeline-trench.jpg',
+    image: lineEnds,
     short: 'Pre- and post-installation hydrotests for HDD, river, road and rail crossing sections.',
     points: ['Pre-pull strength tests', 'Post-installation leak tests', 'Short-section mobilisation', 'Fast turnaround for spreads'],
   },
@@ -82,7 +157,7 @@ export const services = [
   {
     id: 'commissioning',
     title: 'Pre-Commissioning Support',
-    image: '/images/plant-pipes.jpg',
+    image: valveBolting,
     short: 'Skilled manpower and equipment to take a tested line to commissioning.',
     points: ['Tie-in testing', 'Terminal & station piping tests', 'Equipment on hire with operators', 'Complete hand-over dossiers'],
   },
@@ -130,12 +205,15 @@ export const projects = [
   { client: 'Krita Engineering Pvt Ltd', owner: 'GAIL (India) Ltd', title: 'HDD section hydrotest — Bhubaneswar-Cuttack-Paradip spurlines, JHBDPL Ph-II', size: '12" × 1.7 km', location: 'Odisha', year: '2022-23', status: 'Completed' },
   { client: 'Fast Safe Projects India Pvt Ltd', owner: 'IOCL', title: 'Steel pipeline network & associated works', size: '6" × 16 km', location: 'Guna, MP', year: '2022-23', status: 'Ongoing' },
   { client: 'Sopan O&M Company Pvt Ltd', owner: 'GAIL (India) Ltd', title: 'Spurlines under Bokaro-Angul pipeline, JHBDPL Phase-II', size: '12" × 28 km', location: 'Jharsuguda, Odisha', year: '2022-23', status: 'Completed' },
-  { client: 'Shyam Telecom', owner: 'AG&P LNG', title: 'Kunigal to Hassan pipeline project', size: '8" × 10.6 km', location: 'Karnataka', year: '2023-24', status: 'Completed' },
-  { client: 'Ario Infrastructure Pvt Ltd', owner: 'AG&P LNG', title: 'Kunigal to Hassan pipeline project', size: '12" × 11.34 km', location: 'Karnataka', year: '2023-24', status: 'Ongoing' },
+  { client: 'Shyam Telecom', owner: 'AGLP Gas Pvt Ltd', title: 'Kunigal to Hassan pipeline project', size: '8" × 10.6 km', location: 'Karnataka', year: '2023-24', status: 'Completed' },
+  { client: 'Ario Infrastructure Pvt Ltd', owner: 'AGLP Gas Pvt Ltd', title: 'Kunigal to Hassan pipeline project', size: '12" × 11.34 km', location: 'Karnataka', year: '2023-24', status: 'Ongoing' },
   { client: 'L&T Construction', owner: 'NMDC Ltd', title: 'Pre & post hydrotesting of crossing sections — slurry pipeline', size: '22" & 24"', location: 'Chhattisgarh', year: '2023-24', status: 'Ongoing' },
 ]
 
-export const clients = ['GAIL', 'BPCL', 'IOCL', 'L&T', 'NMDC', 'AG&P', 'Dhamra LNG', 'JSE Infotech', 'NRP Projects', 'Amita Projects', 'Sopan O&M', 'Krita Engineering']
+// Newest first, used for the project tables.
+export const projectsByYear = [...projects].sort((a, b) => b.year.localeCompare(a.year))
+
+export const clients = ['GAIL', 'BPCL', 'IOCL', 'L&T', 'NMDC', 'AGLP Gas', 'Dhamra LNG', 'JSE Infotech', 'NRP Projects', 'Amita Projects', 'Sopan O&M', 'Krita Engineering']
 
 export const values = [
   { title: 'Safety First', text: 'Relief valves, certified gauges, exclusion zones and toolbox talks on every test.' },
@@ -144,23 +222,44 @@ export const values = [
   { title: 'Complete Paperwork', text: 'Test packs, charts and calibration certificates prepared exactly to client and PMC format.' },
 ]
 
-export const gallery = [
-  { src: '/images/pipeline-string.jpg', caption: 'Coated line strung along the RoW' },
-  { src: '/images/field-welding.jpg', caption: 'Field joint welding before test' },
-  { src: '/images/pipes-row.jpg', caption: 'Large-bore pipes at site' },
-  { src: '/images/site-crew.jpg', caption: 'Site team briefing' },
-  { src: '/images/pipeline-trench.jpg', caption: 'Welded section ready for lowering' },
-  { src: '/images/welder.jpg', caption: 'Tie-in welding' },
-  { src: '/images/refinery.jpg', caption: 'Refinery & terminal work' },
-  { src: '/images/earthwork.jpg', caption: 'Trenching & earthwork' },
+// Optional captions for the Gallery page. Key = file name in src/assets/gallery.
+// Tip: end a landscape photo's file name with "-wide" to show it in a wide tile.
+export const galleryCaptions = {
+  '01-blind-flange.jpg': 'Blind flange bolted for hydrotest',
+  '02-gauge-plate-pig.jpg': 'Fitting a gauge plate on the pig',
+  '03-pig-handling.jpg': 'Preparing the pig at site',
+  '04-pig-insertion.jpg': 'Crew working at the pipeline end',
+  '05-hose-setup.jpg': 'Hose and compressor set-up',
+  '06-flange-bolting-wide.jpg': 'Tightening flange bolts',
+  '07-flange-torque-wide.jpg': 'Tightening a blind flange with a hydraulic wrench',
+  '08-pig-assembly.jpg': 'Assembling the pig',
+  '09-pig-loading-wide.jpg': 'Loading the pig into the line',
+  '10-cleaning-pig.jpg': 'Pig ready at site',
+  '11-pump-unit-wide.jpg': 'Diesel-driven pump unit',
+  '12-valve-bolting.jpg': 'Valve and flange bolting',
+  '13-crew-compressor-wide.jpg': 'Site crew with the compressor',
+  '14-line-end-bolting.jpg': 'Bolting up the line end',
+  '15-pump-unit-2-wide.jpg': 'Diesel-driven pump unit',
+  '16-line-ends-trench.jpg': 'Crew at the line ends',
+  '17-site-briefing-wide.jpg': 'Site briefing',
+  '18-site-briefing-2.jpg': 'Site briefing',
+  '19-pump-valves-wide.jpg': 'Pump piping and valves',
+  '20-flange-joint.jpg': 'Working on a flange joint',
+  '21-water-release-wide.jpg': 'Water release with the project team',
+  '22-pooja-wide.jpg': 'Pooja at site',
+  '23-pooja-2-wide.jpg': 'Pooja at site',
+  '24-pooja-3-wide.jpg': 'Pooja at site',
+}
+
+// Photos shown on the home page, in this order.
+export const homePhotos = [
+  '08-pig-assembly.jpg',
+  '13-crew-compressor-wide.jpg',
+  '10-cleaning-pig.jpg',
+  '12-valve-bolting.jpg',
+  '17-site-briefing-wide.jpg',
+  '14-line-end-bolting.jpg',
 ]
 
 // Photo sources (keep this list if you publish the site — some licences require credit).
-export const photoCredits = [
-  'STEGAL pipeline photos — Wikimedia Commons, CC0',
-  'Pipeline construction in Canada — Wikimedia Commons, CC BY 2.0',
-  'Gas pipeline welding, Azna 2017 — Wikimedia Commons, CC BY-SA 3.0',
-  'Repair and welding of steam pipes — Wikimedia Commons, CC0',
-  'Welded pipeline awaiting burial — geograph.org.uk via Wikimedia Commons, CC BY-SA 2.0',
-  'Other photos — Unsplash (Unsplash Licence)',
-]
+export const photoCredits = ['City Gas photo: Repair and welding of steam pipes — Wikimedia Commons, CC0']

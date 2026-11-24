@@ -73,10 +73,12 @@ export function SectionTitle({ kicker, title, text, light = false, center = fals
   )
 }
 
-export function PageHero({ title, crumb, image }) {
+export function PageHero({ title, crumb, image, focus = 'center' }) {
   return (
-    <section className="page-hero" style={{ backgroundImage: `url(${image})` }}>
-      <div className="page-hero-shade" />
+    <section className="page-hero">
+      <div className="page-hero-photo">
+        <div style={{ backgroundImage: `url(${image})`, backgroundPosition: focus }} />
+      </div>
       <div className="container page-hero-inner">
         <span className="kicker">RK Hydrotesting Service</span>
         <h1>{title}</h1>
@@ -84,7 +86,6 @@ export function PageHero({ title, crumb, image }) {
           <Link to="/">Home</Link> <span>/</span> {crumb}
         </div>
       </div>
-      <div className="pipe-line" />
     </section>
   )
 }
@@ -92,7 +93,6 @@ export function PageHero({ title, crumb, image }) {
 export function CtaBand() {
   return (
     <section className="cta-band">
-      <div className="cta-bg" style={{ backgroundImage: 'url(/images/sparks.jpg)' }} />
       <div className="container cta-inner">
         <Reveal>
           <span className="kicker">Have a line ready for test?</span>
@@ -100,7 +100,7 @@ export function CtaBand() {
           <p>Send us the diameter, length and location. We'll come back with a plan and quote within 24 hours.</p>
         </Reveal>
         <Reveal delay={150} className="cta-actions">
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/contact" className="btn btn-white">
             Request a Quote <ArrowRight size={18} />
           </Link>
         </Reveal>

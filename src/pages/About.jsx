@@ -1,4 +1,7 @@
 import { CheckCircle2, Eye, Rocket, HardHat, Users } from 'lucide-react'
+import banner from '../assets/gallery/13-crew-compressor-wide.jpg'
+import hoseSetup from '../assets/gallery/05-hose-setup.jpg'
+import valveBolting from '../assets/gallery/12-valve-bolting.jpg'
 import { PageHero, Reveal, SectionTitle, CtaBand, Counter } from '../components/ui'
 import { workforce, equipment, stats } from '../data/site'
 
@@ -6,7 +9,7 @@ export default function About() {
   const totalStaff = workforce.reduce((a, w) => a + w.count, 0)
   return (
     <>
-      <PageHero title="About Us" crumb="About Us" image="/images/site-crew.jpg" />
+      <PageHero title="About Us" crumb="About Us" image={banner} focus="55% 50%" />
 
       <section className="section">
         <div className="container split">
@@ -34,8 +37,8 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal className="img-stack">
-            <img className="img-main" src="/images/pipeline-string.jpg" alt="Coated pipeline strung along right-of-way" />
-            <img className="img-float" src="/images/sparks.jpg" alt="Grinding a pipe joint" />
+            <img className="img-main" src={hoseSetup} alt="Hydrotesting crew working at the line end" />
+            <img className="img-float" src={valveBolting} alt="Bolting a valve flange" />
           </Reveal>
         </div>
       </section>
@@ -87,9 +90,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section bg-dark" id="equipment">
+      <section className="section bg-soft" id="equipment">
         <div className="container">
-          <SectionTitle light kicker="Machinery" title="Equipment fleet" text="Owned, maintained and calibrated in-house." />
+          <SectionTitle kicker="Machinery" title="Equipment fleet" text="Owned, maintained and calibrated in-house." />
           <Reveal className="equip-table-wrap">
             <table className="equip-table">
               <thead>

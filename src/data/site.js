@@ -14,6 +14,13 @@ import valveBolting from '../assets/gallery/12-valve-bolting.jpg'
 import crewCompressor from '../assets/gallery/13-crew-compressor-wide.jpg'
 import lineEnds from '../assets/gallery/16-line-ends-trench.jpg'
 
+import gailLogo from '../assets/clients/gail.png'
+import bpclLogo from '../assets/clients/bpcl.png'
+import iocLogo from '../assets/clients/indianoil.png'
+import ltLogo from '../assets/clients/lt.png'
+import nmdcLogo from '../assets/clients/nmdc.jpg'
+import nrpLogo from '../assets/clients/nrp.jpg'
+
 export const company = {
   name: 'RK Hydrotesting Service',
   short: 'RK Hydrotesting',
@@ -213,7 +220,16 @@ export const projects = [
 // Newest first, used for the project tables.
 export const projectsByYear = [...projects].sort((a, b) => b.year.localeCompare(a.year))
 
-export const clients = ['GAIL', 'BPCL', 'IOCL', 'L&T', 'NMDC', 'AGLP Gas', 'Dhamra LNG', 'JSE Infotech', 'NRP Projects', 'Amita Projects', 'Sopan O&M', 'Krita Engineering']
+// Client logos for the home page strip.
+// To add a logo: put the file in src/assets/clients and import it at the top of this file.
+export const clients = [
+  { name: 'GAIL (India) Ltd', logo: gailLogo },
+  { name: 'Bharat Petroleum', logo: bpclLogo },
+  { name: 'Indian Oil', logo: iocLogo },
+  { name: 'L&T Construction', logo: ltLogo, round: true },
+  { name: 'NMDC Ltd', logo: nmdcLogo },
+  { name: 'NRP Projects', logo: nrpLogo, wide: true },
+]
 
 export const values = [
   { title: 'Safety First', text: 'Relief valves, certified gauges, exclusion zones and toolbox talks on every test.' },

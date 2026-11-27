@@ -175,17 +175,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clients marquee */}
+      {/* Client logos */}
       <section className="clients">
         <div className="container">
-          <p className="clients-label">Trusted on projects for</p>
+          <SectionTitle center kicker="Our Clients" title="Trusted on projects for" />
         </div>
         <div className="marquee">
-          <div className="marquee-track">
-            {[...clients, ...clients].map((c, k) => (
-              <span key={k}>{c}</span>
+          <ul className="marquee-track">
+            {[...clients, ...clients, ...clients, ...clients].map((c, k) => (
+              <li key={k} className="client-card" aria-hidden={k >= clients.length}>
+                <img src={c.logo} alt={c.name} className={`${c.round ? 'round' : ''} ${c.wide ? 'wide' : ''}`} loading="lazy" />
+                <span className="client-name">{c.name}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
+import ScrollProgress from './components/ScrollProgress'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -13,6 +14,7 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
+    window.dispatchEvent(new Event('scroll'))
   }, [pathname, hash])
   return null
 }
@@ -21,6 +23,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <ScrollProgress />
       <Header />
       <main>
         <Routes>

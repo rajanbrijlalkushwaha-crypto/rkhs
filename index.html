@@ -9,10 +9,27 @@
     <meta name="theme-color" content="#e0570a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/rk-logo-sm.png" />
+    <style>
+      .page-loader { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; background: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+      .pl-logo { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+      .pl-logo img { width: 132px; height: auto; }
+      .pl-ring { position: absolute; inset: 0; border-radius: 50%; border: 6px solid #ffe1cc; border-top-color: #e0570a; border-right-color: #f26a1b; animation: pl-spin 1s linear infinite; }
+      .pl-name { font-size: clamp(26px, 7vw, 38px); font-weight: 800; line-height: 1.1; color: #23262b; text-align: center; }
+      .pl-name span { color: #c84a08; }
+      .pl-bar { width: min(260px, 70vw); height: 6px; border-radius: 3px; background: #ffe1cc; }
+      @keyframes pl-spin { to { transform: rotate(360deg); } }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="page-loader" role="status" aria-label="Loading RK Hydrotesting Service">
+        <div class="pl-logo"><span class="pl-ring"></span><img src="/rk-logo-sm.png" alt="" /></div>
+        <strong class="pl-name"><span>RK</span> Hydrotesting Service</strong>
+        <div class="pl-bar"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

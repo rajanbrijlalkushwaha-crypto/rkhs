@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import ScrollProgress from './components/ScrollProgress'
+import PageLoader from './components/PageLoader'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -22,6 +23,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <>
+      <PageLoader />
       <ScrollToTop />
       <ScrollProgress />
       <Header />
